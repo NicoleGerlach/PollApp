@@ -1,19 +1,19 @@
 <main class="create-survey">
     <div class="draft-box">
         <p class="draft">Draft</p>
-        <button class="close-btn btn-draft"></button>
+        <button class="close-btn btn-draft" (click)="closed.emit()"></button>
     </div>
     <h2 class="headline-create">Create a new survey</h2>
-    <form>
+    <form [formGroup]="surveyform">
         <section class="create-survey-form">
             <div>
                 <div class="input-box">
                     <label for="name">Survey name</label>
-                    <button class="btn-delete">
+                    <button class="btn-delete" (click)="resetInput('surveyName')">
                         <img src="/assets/img/pollapp_trash.svg" alt="">
                     </button>
                 </div>
-                <input id="name" type="text">
+                <input formControlName="surveyName" id="name" type="text">
             </div>
             <div>
                 <button class="category-btn">Choose category
@@ -24,29 +24,29 @@
                 </button>
                 <div class="input-box">
                     <label for="date">Send end date</label>
-                    <button class="btn-delete">
+                    <button class="btn-delete" (click)="resetInput('endDate')">
                         <img src="/assets/img/pollapp_trash.svg" alt="">
                     </button>
                 </div>
-                <input id="date" type="number">
+                <input formControlName="endDate" id="date" type="number">
             </div>
             <div>
                 <div class="input-box">
                     <label for="description">Describing text</label>
-                    <button class="btn-delete">
+                    <button class="btn-delete" (click)="resetInput('description')">
                         <img src="/assets/img/pollapp_trash.svg" alt="">
                     </button>
                 </div>
-                <textarea id="description" type="tex"></textarea>
+                <textarea formControlName="description" id="description" type="tex"></textarea>
             </div>
             <div>
                 <div class="input-box">
                     <label for="first-question">1. Question</label>
-                    <button class="btn-delete">
+                    <button class="btn-delete" (click)="resetInput('firstQuestion')">
                         <img src="/assets/img/pollapp_trash.svg" alt="">
                     </button>
                 </div>
-                <input id="first-question" type="tex">
+                <input formControlName="firstQuestion" id="first-question" type="tex">
             </div>
             <div class="multipe-answer-box">
                 <span>Answers</span>
@@ -58,25 +58,25 @@
             <div>
                 <div class="input-box">
                     <label for="first-option">A.</label>
-                    <button class="btn-delete">
+                    <button class="btn-delete" (click)="resetInput('firstOption')">
                         <img src="/assets/img/pollapp_trash.svg" alt="">
                     </button>
                 </div>
-                <input id="first-option" type="tex">
+                <input formControlName="firstOption" id="first-option" type="tex">
             </div>
             <div>
                 <div class="input-box">
                     <label for="second-option">B.</label>
-                    <button class="btn-delete">
+                    <button class="btn-delete" (click)="resetInput('secondOption')">
                         <img src="/assets/img/pollapp_trash.svg">
                     </button>
                 </div>
-                <input id="second-option" type="tex">
+                <input formControlName="secondOption" id="second-option" type="tex">
             </div>
-                <button>Add answer
-                    <img src="/assets/img/pollapp_add_circle.svg">
-                </button>
-                <button>Add next question</button>
+            <button>Add answer
+                <img src="/assets/img/pollapp_add_circle.svg">
+            </button>
+            <button>Add next question</button>
         </section>
         <div class="btn-box-publish">
             <button class="btn btn-publish">Publish
@@ -84,4 +84,8 @@
             </button>
         </div>
     </form>
+    <dialog open class="dialog-box">
+        Your survey is now published!
+        <button class="close-btn btn-draft" (click)="closed.emit()"></button>
+    </dialog>
 </main>

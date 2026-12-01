@@ -22,7 +22,7 @@
                         <div class="option-box__bar">
                             <div class="option-box__fill" [style.width.%]="surveyService.percent(question, option)"></div>
                         </div>
-                        <span>44%</span>
+                        <span>{{surveyService.percent(question, option)}}%</span>
                     </div>
                     }
                 </div>

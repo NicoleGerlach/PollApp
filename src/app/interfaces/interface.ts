@@ -3,6 +3,7 @@ export interface Survey {
     title: string;
     description: string;
     endDate: number;
+    context: string;
 }
 
 export interface Question {

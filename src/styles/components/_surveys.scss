@@ -71,7 +71,7 @@
     &__box {
         display: flex;
         flex-direction: column;
-        gap: 48px;
+        // gap: 48px;
         margin: 48px 0 24px
     }
 
@@ -117,10 +117,15 @@
 }
 
 .categories {
-    border: solid 2px white;
     display: flex;
     flex-direction: column;
     text-align: start;
+    background-color: v.$color-bg-bright;
+    color: v.$color-text-purple;
+
+    &__item {
+        // margin: 0 0 16px 8px;
+    }
 }
 
 .surveys .card-vert-grid {

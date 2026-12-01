@@ -5,12 +5,14 @@ export class SurveyModel implements Survey {
     title: string;
     description: string;
     endDate: number;
+    context: string;
 
     constructor(data: Partial<Survey> = {}) {
         this.id = data.id ?? 0;
         this.title = data.title ?? '';
         this.description = data.description ?? '';
         this.endDate = data.endDate ?? 0;
+        this.context = data.context ?? '';
     }
 }
 

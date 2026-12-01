@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 // import { SurveyModel } from '../models/survey.model';
-import { createClient } from '@supabase/supabase-js'
+import { createClient, RealtimeChannel } from '@supabase/supabase-js'
 import { Survey, Question, Option } from '../interfaces/interface';
 
 @Injectable({
@@ -14,16 +14,50 @@ export class SurveyService {
         "id": 0,
         "title": '',
         "description": '',
-        "endDate": 0
+        "endDate": 0,
+        "context": '',
     })
 
     questionList = signal<Question[]>([])
     optionList = signal<Option[]>([])
     optionId = signal<number>(0)
     votes = signal<Map<number, number>>(new Map());
+    currentSurveyId = signal<number | null>(null);
+    surveyChannel;
 
     constructor() {
-        this.getAllSurveys()
+        this.getAllSurveys();
+
+        this.surveyChannel = this.supabase.channel('custom-all-channel')
+            .on(
+                'postgres_changes',
+                { event: '*', schema: 'public', table: 'answers' },
+                (payload) => {
+                    console.log('Change received!', payload);
+                    this.reloadAnswers();
+                }
+            )
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'options' },
+                (payload) => {
+                    const id = this.currentSurveyId();
+                    if (id) this.getQuestionsAndOptionsById(id);
+                })
+            .on(
+                'postgres_changes',
+                { event: '*', schema: 'public', table: 'questions' },
+                (payload) => {
+                    console.log('Change received!', payload)
+                    const id = this.currentSurveyId();
+                    if (id) this.getQuestionsAndOptionsById(id);
+                }
+            )
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'surveys' },
+                () => this.getAllSurveys())
+            .subscribe()
+    }
+
+    ngOnDestroy() {
+        this.supabase.removeChannel(this.surveyChannel)
     }
 
     async getAllSurveys() {
@@ -45,6 +79,7 @@ export class SurveyService {
     }
 
     async getQuestionsAndOptionsById(surveyId: number) {
+        this.currentSurveyId.set(surveyId);
         let response = await this.supabase
             .from('questions')
             .select('*, options(*)')
@@ -64,6 +99,31 @@ export class SurveyService {
 
         console.log('Antworten:', response.data);
         this.countVotes(response.data ?? []);
+    }
+
+    async saveAnswers(questionId: number, optionId: number) {
+        const { error } = await this.supabase
+            .from('answers')
+            .insert({ question_id: questionId, option_id: optionId })
+        console.log('insert:', error);
+        await this.reloadAnswers();
+    }
+
+    async reloadAnswers() {
+        const questionIds = this.questionList().map(q => q.id);
+        console.log('Fragen-IDs:', questionIds)
+        if (questionIds.length === 0) return;
+
+        const { data } = await this.supabase
+            .from('answers')
+            .select('option_id')
+            .in('question_id', questionIds);
+
+        this.countVotes(data ?? []);
+    }
+
+    letterForOptions(index: number) {
+        return String.fromCharCode(65 + index) + '';
     }
 
     countVotes(answers: { option_id: number }[]) {
@@ -86,11 +146,7 @@ export class SurveyService {
     percent(question: Question, option: Option) {
         const total = this.totalFor(question);
         if (!total) return 0;
-        return (this.votesFor(option.id) / total) * 100;
-    }
-
-    letterForOptions(index: number) {
-        return String.fromCharCode(65 + index) + '';
+        return Math.round(this.votesFor(option.id) / total) * 100;
     }
 
 }

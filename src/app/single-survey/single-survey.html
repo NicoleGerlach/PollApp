@@ -10,7 +10,7 @@
             <p>Category: {{surveyDetail().title}}</p>
         </span>
         <h2>{{surveyDetail().description}}</h2>
-        <p>Hier fehlt noch eine Beschreibung</p>
+        <p>{{surveyDetail().context}}</p>
         <ol class="question-box">
             @for(question of question(); track question.id; let index = $index) {
             <li>
@@ -22,9 +22,9 @@
                     @for(option of question.options ?? []; track option.id; let i = $index) {
                     <label>
                         @if (question.multiple) {
-                        <input type="checkbox" [value]="option.id">
+                        <input type="checkbox" [value]="option.id" (change)="surveyService.saveAnswers(question.id, option.id)">
                         } @else {
-                        <input type="radio" [name]="'question-' + question.id" [value]="option.id">
+                        <input type="radio" [name]="'question-' + question.id" [value]="option.id" (change)="surveyService.saveAnswers(question.id, option.id)">
                         }
                         <span class="option-box__letter">{{ surveyService.letterForOptions(i)}}.</span>
                         <span class="option-box__text">{{ option.option }}</span>

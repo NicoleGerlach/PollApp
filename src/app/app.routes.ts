@@ -6,5 +6,5 @@ import { CreateSurvey } from './create-survey/create-survey';
 export const routes: Routes = [
     { path: '', component: Home },
     { path: 'survey/:id', component: SingleSurvey },
-    { path: 'create-survey', component: CreateSurvey },
+    // { path: 'create-survey', component: CreateSurvey },
 ];

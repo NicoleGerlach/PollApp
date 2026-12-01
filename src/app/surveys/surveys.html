@@ -24,7 +24,7 @@
         @if (categoriesOpen()) {
         <span class="categories">
             @for (item of surveyList(); track item.id; let index = $index) {
-            <p>{{item.title}}</p>
+            <p class="categories__item">{{item.title}}</p>
             }
         </span>
         }

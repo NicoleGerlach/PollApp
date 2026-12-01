@@ -1,11 +1,28 @@
 @use '../abstracts/variables' as v;
 @use '../base/fonts';
 
+// :host {
+//     position: fixed;
+//     inset: 0;
+//     background-color: rgba(34, 18, 39, 0.5);
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     z-index: 100;
+// }
+
 .create-survey {
     background-color: v.$color-bg-dark;
     height: 100vh;
     border-radius: 5px 100px 5px 5px;
     padding: 40px 25px 32px;
+
+    // width: min(600px, 90vw);
+    // max-height: 90vh;
+    // overflow-y: auto;
+
+    position: fixed;
+    inset: 0;
 }
 
 .draft-box {

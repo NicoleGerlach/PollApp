@@ -3,7 +3,6 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SurveyService } from '../services/surveyService';
 import { SurveyResults } from '../survey-results/survey-results';
 
-
 @Component({
   imports: [SurveyResults, RouterLink],
   selector: 'app-single-survey',
