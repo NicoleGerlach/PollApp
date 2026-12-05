@@ -2,6 +2,7 @@
 @use '../base/fonts';
 
 .header {
+    height: 54px;
     display: flex;
     gap: 7px;
     background-color: v.$color-bg-bright;

@@ -1,35 +1,24 @@
 @use '../abstracts/variables' as v;
 @use '../base/fonts';
 
-// :host {
-//     position: fixed;
-//     inset: 0;
-//     background-color: rgba(34, 18, 39, 0.5);
-//     display: flex;
-//     align-items: center;
-//     justify-content: center;
-//     z-index: 100;
-// }
-
 .create-survey {
     background-color: v.$color-bg-dark;
     height: 100vh;
     border-radius: 5px 100px 5px 5px;
     padding: 40px 25px 32px;
-
-    // width: min(600px, 90vw);
-    // max-height: 90vh;
-    // overflow-y: auto;
-
+    overflow-y: auto;
     position: fixed;
-    inset: 0;
+    // inset: 0;
+    top: 154px;
+    right: 0;
+    bottom: 0;
+    left: 0;
 }
 
 .draft-box {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
 }
 
 .draft {
@@ -40,7 +29,6 @@
     margin: unset;
     border-radius: 0 14px 0 0;
 }
-
 
 .btn-draft {
     background-color: v.$color-button-close !important; // das hell-Orange
@@ -63,10 +51,9 @@
     display: flex;
     flex-direction: column;
     background-color: v.$color-bg-purple;
-    // margin: 32px 17px 48px;
     padding: 40px 10px;
     border-radius: 5px 80px 5px 5px;
-    color: v.$color-status-draft;
+    color: v.$color-text-form;
 }
 
 .input-box {
@@ -101,7 +88,7 @@ textarea {
     gap: 14px;
     margin: 8px 0 32px;
     font-size: 18px;
-    color: v.$color-status-draft;
+    color: v.$color-text-form;
 }
 
 .multipe-answer-box {
@@ -114,28 +101,76 @@ textarea {
     display: flex;
     align-items: center;
     gap: 7px;
-}
 
-input[type="checkbox"] {
-    appearance: none;
-    width: 15px;
-    height: 15px;
-    margin: 0;
-    border: solid 2px green;
-    border-radius: 3px;
-    cursor: pointer;
+    & input[type="checkbox"] {
+        appearance: none;
+        width: 15px;
+        height: 15px;
+        margin: 0;
+        border: solid 2px v.$color-text-form;
+        border-radius: 3px;
+        cursor: pointer;
+    }
 }
 
 .multiple-answers-text {
     font-size: 14px;
 }
 
+.btn-add-answer {
+    font-size: 16px;
+    color: v.$color-text-form;
+    padding: 24px 0 0 12px;
+}
+
+.icon-add-circle {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.icon-add-circle-small {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.btn-add-question {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 6px;
+    background-color: v.$color-button-close;
+    color: v.$color-text-form;
+    font-family: Nokora;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 80px auto 0 auto;
+}
+
 .btn-box-publish {
     width: 100%;
     display: flex;
     justify-content: center;
+}
 
-    &.btn-publish {
-        background-color: v.$color-button-primary;
-    }
+.btn-publish {
+    margin: 48px 0 54px;
+}
+
+.dialog-box {
+    display: none;
+    // display: flex;
+    position: fixed;
+    inset: 0;
+    background-color: v.$color-filter-bg-inactive;
+    color: v.$color-text-purple;
+    border-radius: 5px 50px 5px 5px;
+    border: unset;
+    font-family: 'Nerko One';
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 2%;
+    padding: 22px 0 89px 26px;
 }

@@ -97,7 +97,7 @@
 
     &__active,
     &__past {
-        padding: 2px 10px;
+        padding: 4px 10px;
         border-radius: 20px;
         color: v.$color-text;
     }
@@ -106,7 +106,8 @@
         @include flex.flex-align-center;
         gap: 9px;
         font-size: 18px;
-        margin: 0;
+        margin: 48px 0 0;
+        color: v.$color-text-inverse;
     }
 }
 
@@ -116,15 +117,24 @@
     fill: currentColor;
 }
 
+.button__categories {
+    padding: 5px 10px;
+}
+
 .categories {
     display: flex;
     flex-direction: column;
     text-align: start;
     background-color: v.$color-bg-bright;
     color: v.$color-text-purple;
+    padding: 18px 0 18px 8px;
+    gap: 12px;
+    border-radius: 6px;
+    margin-top: 4px;
 
     &__item {
-        // margin: 0 0 16px 8px;
+        margin: unset;
+        cursor: pointer;
     }
 }
 

@@ -14,6 +14,15 @@ export class SurveyModel implements Survey {
         this.endDate = data.endDate ?? 0;
         this.context = data.context ?? '';
     }
+
+    getCleanAddJson() {
+        return {
+            title: this.title,
+            description: this.description,
+            endDate: this.endDate,
+            context: this.context,
+        }
+    }
 }
 
 export class QuestionModel implements Question {
@@ -45,4 +54,3 @@ export class OptionModel implements Option {
         this.position = data.position ?? 0;
     }
 }
-

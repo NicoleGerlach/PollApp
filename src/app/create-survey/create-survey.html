@@ -4,7 +4,7 @@
         <button class="close-btn btn-draft" (click)="closed.emit()"></button>
     </div>
     <h2 class="headline-create">Create a new survey</h2>
-    <form [formGroup]="surveyform">
+    <form [formGroup]="surveyform" (ngSubmit)="onSubmit()">
         <section class="create-survey-form">
             <div>
                 <div class="input-box">
@@ -16,14 +16,25 @@
                 <input formControlName="surveyName" id="name" type="text">
             </div>
             <div>
-                <button class="category-btn">Choose category
+                <button class="category-btn" type="button" (click)="toggleCategories()">
+                    Choose category
                     <svg class="arrow" viewBox="5 8 15 8" aria-hidden="true">
                         <path
                             d="M11.5843 15.617L5.26163 9.44681C5.17442 9.3617 5.10901 9.2695 5.06541 9.17021C5.0218 9.07092 5 8.96454 5 8.85106C5 8.62411 5.07994 8.42553 5.23983 8.25532C5.39971 8.08511 5.61047 8 5.87209 8H19.1279C19.3895 8 19.6003 8.08511 19.7602 8.25532C19.9201 8.42553 20 8.62411 20 8.85106C20 8.9078 19.9128 9.10638 19.7384 9.44681L13.4157 15.617C13.2703 15.7589 13.125 15.8582 12.9797 15.9149C12.8343 15.9716 12.6744 16 12.5 16C12.3256 16 12.1657 15.9716 12.0203 15.9149C11.875 15.8582 11.7297 15.7589 11.5843 15.617Z" />
                     </svg>
                 </button>
+                @if(selectedCategory) {
+                    <p class="selected-category">{{selectedCategory}}</p>
+                }
+                @if (categoriesOpen()) {
+                <span class="categories">
+                    @for (item of categories; track item) {
+                    <p class="categories__item" (click)="selectCategory(item)">{{item}}</p>
+                    }
+                </span>
+            }
                 <div class="input-box">
-                    <label for="date">Send end date</label>
+                    <label for="date">Send end date (optional)</label>
                     <button class="btn-delete" (click)="resetInput('endDate')">
                         <img src="/assets/img/pollapp_trash.svg" alt="">
                     </button>
@@ -32,7 +43,7 @@
             </div>
             <div>
                 <div class="input-box">
-                    <label for="description">Describing text</label>
+                    <label for="description">Describing text (optional)</label>
                     <button class="btn-delete" (click)="resetInput('description')">
                         <img src="/assets/img/pollapp_trash.svg" alt="">
                     </button>
@@ -51,7 +62,8 @@
             <div class="multipe-answer-box">
                 <span>Answers</span>
                 <label for="multiple-answers" class="multiple-answers-label">
-                    <input type="checkbox" name="multiple-answers" id="">
+                    <input type="checkbox" name="multiple-answers" id="multiple-answers"
+                        formControlName="multipleAnswers">
                     <span class="multiple-answers-text">Allow multiple answers.</span>
                 </label>
             </div>
@@ -73,13 +85,23 @@
                 </div>
                 <input formControlName="secondOption" id="second-option" type="tex">
             </div>
-            <button>Add answer
-                <img src="/assets/img/pollapp_add_circle.svg">
+            <button class="btn-add-answer">Add answer
+                <!-- <img src="/assets/img/pollapp_add_circle.svg"> -->
+                <svg class="icon-add-circle-small" viewBox="2 2 20 20" aria-hidden="true">
+                    <path
+                        d="M11 13V16C11 16.2833 11.0958 16.5208 11.2875 16.7125C11.4792 16.9042 11.7167 17 12 17C12.2833 17 12.5208 16.9042 12.7125 16.7125C12.9042 16.5208 13 16.2833 13 16V13H16C16.2833 13 16.5208 12.9042 16.7125 12.7125C16.9042 12.5208 17 12.2833 17 12C17 11.7167 16.9042 11.4792 16.7125 11.2875C16.5208 11.0958 16.2833 11 16 11H13V8C13 7.71667 12.9042 7.47917 12.7125 7.2875C12.5208 7.09583 12.2833 7 12 7C11.7167 7 11.4792 7.09583 11.2875 7.2875C11.0958 7.47917 11 7.71667 11 8V11H8C7.71667 11 7.47917 11.0958 7.2875 11.2875C7.09583 11.4792 7 11.7167 7 12C7 12.2833 7.09583 12.5208 7.2875 12.7125C7.47917 12.9042 7.71667 13 8 13H11ZM12 22C10.6167 22 9.31667 21.7375 8.1 21.2125C6.88333 20.6875 5.825 19.975 4.925 19.075C4.025 18.175 3.3125 17.1167 2.7875 15.9C2.2625 14.6833 2 13.3833 2 12C2 10.6167 2.2625 9.31667 2.7875 8.1C3.3125 6.88333 4.025 5.825 4.925 4.925C5.825 4.025 6.88333 3.3125 8.1 2.7875C9.31667 2.2625 10.6167 2 12 2C13.3833 2 14.6833 2.2625 15.9 2.7875C17.1167 3.3125 18.175 4.025 19.075 4.925C19.975 5.825 20.6875 6.88333 21.2125 8.1C21.7375 9.31667 22 10.6167 22 12C22 13.3833 21.7375 14.6833 21.2125 15.9C20.6875 17.1167 19.975 18.175 19.075 19.075C18.175 19.975 17.1167 20.6875 15.9 21.2125C14.6833 21.7375 13.3833 22 12 22ZM12 20C14.2333 20 16.125 19.225 17.675 17.675C19.225 16.125 20 14.2333 20 12C20 9.76667 19.225 7.875 17.675 6.325C16.125 4.775 14.2333 4 12 4C9.76667 4 7.875 4.775 6.325 6.325C4.775 7.875 4 9.76667 4 12C4 14.2333 4.775 16.125 6.325 17.675C7.875 19.225 9.76667 20 12 20Z" />
+                </svg>
             </button>
-            <button>Add next question</button>
+            <button class="btn btn-add-question">Add next question
+                <!-- <img src="/assets/img/pollapp_add_circle.svg"> -->
+                <svg class="icon-add-circle" viewBox="2 2 20 20" aria-hidden="true">
+                    <path
+                        d="M11 13V16C11 16.2833 11.0958 16.5208 11.2875 16.7125C11.4792 16.9042 11.7167 17 12 17C12.2833 17 12.5208 16.9042 12.7125 16.7125C12.9042 16.5208 13 16.2833 13 16V13H16C16.2833 13 16.5208 12.9042 16.7125 12.7125C16.9042 12.5208 17 12.2833 17 12C17 11.7167 16.9042 11.4792 16.7125 11.2875C16.5208 11.0958 16.2833 11 16 11H13V8C13 7.71667 12.9042 7.47917 12.7125 7.2875C12.5208 7.09583 12.2833 7 12 7C11.7167 7 11.4792 7.09583 11.2875 7.2875C11.0958 7.47917 11 7.71667 11 8V11H8C7.71667 11 7.47917 11.0958 7.2875 11.2875C7.09583 11.4792 7 11.7167 7 12C7 12.2833 7.09583 12.5208 7.2875 12.7125C7.47917 12.9042 7.71667 13 8 13H11ZM12 22C10.6167 22 9.31667 21.7375 8.1 21.2125C6.88333 20.6875 5.825 19.975 4.925 19.075C4.025 18.175 3.3125 17.1167 2.7875 15.9C2.2625 14.6833 2 13.3833 2 12C2 10.6167 2.2625 9.31667 2.7875 8.1C3.3125 6.88333 4.025 5.825 4.925 4.925C5.825 4.025 6.88333 3.3125 8.1 2.7875C9.31667 2.2625 10.6167 2 12 2C13.3833 2 14.6833 2.2625 15.9 2.7875C17.1167 3.3125 18.175 4.025 19.075 4.925C19.975 5.825 20.6875 6.88333 21.2125 8.1C21.7375 9.31667 22 10.6167 22 12C22 13.3833 21.7375 14.6833 21.2125 15.9C20.6875 17.1167 19.975 18.175 19.075 19.075C18.175 19.975 17.1167 20.6875 15.9 21.2125C14.6833 21.7375 13.3833 22 12 22ZM12 20C14.2333 20 16.125 19.225 17.675 17.675C19.225 16.125 20 14.2333 20 12C20 9.76667 19.225 7.875 17.675 6.325C16.125 4.775 14.2333 4 12 4C9.76667 4 7.875 4.775 6.325 6.325C4.775 7.875 4 9.76667 4 12C4 14.2333 4.775 16.125 6.325 17.675C7.875 19.225 9.76667 20 12 20Z" />
+                </svg>
+            </button>
         </section>
         <div class="btn-box-publish">
-            <button class="btn btn-publish">Publish
+            <button type="submit" class="btn btn-publish">Publish
                 <img src="/assets/img/pollapp_confirm.svg">
             </button>
         </div>

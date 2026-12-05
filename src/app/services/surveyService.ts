@@ -2,6 +2,7 @@ import { Injectable, signal } from '@angular/core';
 // import { SurveyModel } from '../models/survey.model';
 import { createClient, RealtimeChannel } from '@supabase/supabase-js'
 import { Survey, Question, Option } from '../interfaces/interface';
+import { SurveyModel } from '../models/surveymodel';
 
 @Injectable({
     providedIn: 'root'
@@ -78,6 +79,15 @@ export class SurveyService {
         this.surveyDetail.set(response.data as Survey)
     }
 
+    async addSurvey(model: SurveyModel) {
+        const { data } = await this.supabase
+            .from('surveys')
+            .insert(model.getCleanAddJson())
+            .select()
+        console.log('insert survey:', data)
+        this.surveyList.update(list => [...list, ...(data ?? []) as Survey[]])
+    }
+
     async getQuestionsAndOptionsById(surveyId: number) {
         this.currentSurveyId.set(surveyId);
         let response = await this.supabase
@@ -148,5 +158,4 @@ export class SurveyService {
         if (!total) return 0;
         return Math.round(this.votesFor(option.id) / total) * 100;
     }
-
 }
