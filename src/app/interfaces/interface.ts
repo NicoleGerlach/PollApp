@@ -21,3 +21,14 @@ export interface Option {
     option: string;
     position: number;
 }
+
+export interface CreateSurveyIf {
+    surveyName: string | null;
+    category: string | null;
+    endDate: string | null;
+    description: string | null;
+    multipleAnswers: boolean | null;
+    firstQuestion: string | null;
+    firstOption: string | null;
+    secondOption: string | null;
+}

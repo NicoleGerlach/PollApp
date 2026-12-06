@@ -24,7 +24,7 @@
                     </svg>
                 </button>
                 @if(selectedCategory) {
-                    <p class="selected-category">{{selectedCategory}}</p>
+                <p class="selected-category">{{selectedCategory}}</p>
                 }
                 @if (categoriesOpen()) {
                 <span class="categories">
@@ -32,7 +32,7 @@
                     <p class="categories__item" (click)="selectCategory(item)">{{item}}</p>
                     }
                 </span>
-            }
+                }
                 <div class="input-box">
                     <label for="date">Send end date (optional)</label>
                     <button class="btn-delete" (click)="resetInput('endDate')">
@@ -106,8 +106,10 @@
             </button>
         </div>
     </form>
+    @if (published()) {
     <dialog open class="dialog-box">
         Your survey is now published!
-        <button class="close-btn btn-draft" (click)="closed.emit()"></button>
+        <button class="close-btn close-btn-published" (click)="closePublishedDialog()"></button>
     </dialog>
+    }
 </main>

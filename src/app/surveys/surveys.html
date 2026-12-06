@@ -23,14 +23,15 @@
         </button>
         @if (categoriesOpen()) {
         <span class="categories">
-            @for (item of surveyList(); track item.id; let index = $index) {
-            <p class="categories__item">{{item.title}}</p>
+            <p class="categories__item" (click)="setFilterCategory('all')">All surveys</p>
+            @for (item of categories; track item) {
+            <p class="categories__item" (click)="setFilterCategory(item)">{{item}}</p>
             }
         </span>
         }
     </article>
     <div class="card-vert-grid">
-        @for(item of surveyList(); track item.id; let index = $index) {
+        @for(item of filteredSurveys(); track item.id; let index = $index) {
         <a [routerLink]="['/survey', item.id]" class="card-vert">
             <p class="card-vert__category">{{item.title}}</p>
             <h4 class="card-vert__title">{{item.description}}</h4>

@@ -15,12 +15,11 @@ export class SurveyModel implements Survey {
         this.context = data.context ?? '';
     }
 
-    getCleanAddJson() {
+    getCleanAddJsonSurvey() {
         return {
             title: this.title,
             description: this.description,
             endDate: this.endDate,
-            context: this.context,
         }
     }
 }
@@ -39,6 +38,16 @@ export class QuestionModel implements Question {
         this.position = data.position ?? 0;
         this.multiple = data.multiple ?? false;
     }
+
+    getCleanAddJsonQuestion() {
+        return {
+            survey_id: this.surveyId,
+            question: this.question,
+            position: this.position,
+            multiple: this.multiple
+        };
+    }
+
 }
 
 export class OptionModel implements Option {
@@ -52,5 +61,13 @@ export class OptionModel implements Option {
         this.questionId = data.questionId ?? 0;
         this.option = data.option ?? '';
         this.position = data.position ?? 0;
+    }
+
+    getCleanAddJsonOption() {
+        return {
+            question_id: this.questionId,
+            option: this.option,
+            position: this.position 
+        };
     }
 }

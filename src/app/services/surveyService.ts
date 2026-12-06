@@ -2,7 +2,8 @@ import { Injectable, signal } from '@angular/core';
 // import { SurveyModel } from '../models/survey.model';
 import { createClient, RealtimeChannel } from '@supabase/supabase-js'
 import { Survey, Question, Option } from '../interfaces/interface';
-import { SurveyModel } from '../models/surveymodel';
+import { SurveyModel, QuestionModel, OptionModel } from '../models/surveymodel';
+import { CreateSurveyIf } from '../interfaces/interface';
 
 @Injectable({
     providedIn: 'root'
@@ -34,7 +35,6 @@ export class SurveyService {
                 'postgres_changes',
                 { event: '*', schema: 'public', table: 'answers' },
                 (payload) => {
-                    console.log('Change received!', payload);
                     this.reloadAnswers();
                 }
             )
@@ -47,7 +47,6 @@ export class SurveyService {
                 'postgres_changes',
                 { event: '*', schema: 'public', table: 'questions' },
                 (payload) => {
-                    console.log('Change received!', payload)
                     const id = this.currentSurveyId();
                     if (id) this.getQuestionsAndOptionsById(id);
                 }
@@ -77,15 +76,6 @@ export class SurveyService {
             .single()
         // .order('position', {ascending: true})
         this.surveyDetail.set(response.data as Survey)
-    }
-
-    async addSurvey(model: SurveyModel) {
-        const { data } = await this.supabase
-            .from('surveys')
-            .insert(model.getCleanAddJson())
-            .select()
-        console.log('insert survey:', data)
-        this.surveyList.update(list => [...list, ...(data ?? []) as Survey[]])
     }
 
     async getQuestionsAndOptionsById(surveyId: number) {
@@ -121,15 +111,55 @@ export class SurveyService {
 
     async reloadAnswers() {
         const questionIds = this.questionList().map(q => q.id);
-        console.log('Fragen-IDs:', questionIds)
         if (questionIds.length === 0) return;
-
         const { data } = await this.supabase
             .from('answers')
             .select('option_id')
             .in('question_id', questionIds);
-
         this.countVotes(data ?? []);
+    }
+
+    async addSurvey(model: SurveyModel) {
+        const { data, error } = await this.supabase
+            .from('surveys')
+            .insert(model.getCleanAddJsonSurvey())
+            .select()
+            .single();
+
+        console.log('insert survey:', data, error);
+        if (error) return null;
+
+        this.surveyList.update(list => [...list, ...(data ? [data] : []) as Survey[]]);
+        return data?.id ?? null;
+    }
+
+    async addQuestion(surveyId: number, v: CreateSurveyIf) {
+        const model = new QuestionModel({
+            surveyId,
+            question: v.firstQuestion ?? '',
+            position: 0,
+            multiple: v.multipleAnswers ?? false
+        });
+        const { data, error } = await this.supabase
+            .from('questions').insert(model.getCleanAddJsonQuestion()).select().single();
+        console.log('question:', data, error);
+        return data?.id ?? null;
+    }
+
+    async addOptions(questionId: number, v: CreateSurveyIf) {
+        const rows = [v.firstOption, v.secondOption]
+            .filter((o): o is string => !!o)
+            .map((o, i) => new OptionModel({ questionId, option: o, position: i }).getCleanAddJsonOption());
+        const { error } = await this.supabase.from('options').insert(rows);
+        console.log('options:', error);
+    }
+
+    async addSurveyWithQuestions(survey: SurveyModel, v: CreateSurveyIf) {
+        const surveyId = await this.addSurvey(survey);
+        if (!surveyId) return;
+        const questionId = await this.addQuestion(surveyId, v);
+        if (!questionId) return;
+        await this.addOptions(questionId, v);
     }
 
     letterForOptions(index: number) {
@@ -156,6 +186,6 @@ export class SurveyService {
     percent(question: Question, option: Option) {
         const total = this.totalFor(question);
         if (!total) return 0;
-        return Math.round(this.votesFor(option.id) / total) * 100;
+        return Math.round((this.votesFor(option.id) / total) * 100);
     }
 }

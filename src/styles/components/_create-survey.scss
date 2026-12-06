@@ -160,8 +160,7 @@ textarea {
 }
 
 .dialog-box {
-    display: none;
-    // display: flex;
+    display: flex;
     position: fixed;
     inset: 0;
     background-color: v.$color-filter-bg-inactive;
@@ -173,4 +172,9 @@ textarea {
     font-weight: 400;
     letter-spacing: 2%;
     padding: 22px 0 89px 26px;
+}
+
+.close-btn-published {
+    background-color: unset !important;
+    margin-right: 24px;
 }

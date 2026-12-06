@@ -3,9 +3,11 @@ import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angula
 // import { Header } from '../shared/header/header';
 import { SurveyModel } from '../models/surveymodel';
 import { SurveyService } from '../services/surveyService';
+import { CreateSurveyIf } from '../interfaces/interface';
+import { Router } from '@angular/router';
 
 @Component({
-  imports: [ReactiveFormsModule ],
+  imports: [ReactiveFormsModule],
   selector: 'app-create-survey',
   styleUrl: './create-survey.scss',
   templateUrl: './create-survey.html',
@@ -15,6 +17,8 @@ export class CreateSurvey {
   surveyList = this.surveyService.surveyList
   categoriesOpen = signal(false);
   categories = ['Office', 'Health & Wellness', 'Travel & Mobility', 'Sustainability & Environment'];
+  published = signal(false);
+  router = inject(Router);
 
   @Output() closed = new EventEmitter<void>();
 
@@ -25,8 +29,8 @@ export class CreateSurvey {
     description: new FormControl(''),
     multipleAnswers: new FormControl(false),
     firstQuestion: new FormControl('', { validators: [Validators.required, Validators.minLength(4)] }),
-    firstOption: new FormControl('', { validators: [Validators.required, Validators.minLength(4)] }),
-    secondOption: new FormControl('', { validators: [Validators.required, Validators.minLength(4)] })
+    firstOption: new FormControl('', { validators: [Validators.required, Validators.minLength(3)] }),
+    secondOption: new FormControl('', { validators: [Validators.required, Validators.minLength(3)] })
   });
 
   resetInput(name: string) {
@@ -40,7 +44,6 @@ export class CreateSurvey {
   selectCategory(category: string) {
     this.surveyform.get('category')?.setValue(category);
     this.categoriesOpen.set(false);
-    console.log('Selected category:', category);
   }
 
   get selectedCategory() {
@@ -48,14 +51,23 @@ export class CreateSurvey {
   }
 
   onSubmit() {
-    if (this.surveyform.invalid) return;
-
-    const value = this.surveyform.value;
-    const model = new SurveyModel({
-      title: value.surveyName ?? '',
-      description: value.description ?? '',
-      endDate: value.endDate ? new Date(value.endDate).getTime() : 0,
+    if (this.surveyform.invalid) {
+      this.surveyform.markAllAsTouched();
+      return;
+    }
+    const v = this.surveyform.value as CreateSurveyIf;
+    const survey = new SurveyModel({
+      title: v.category ?? '',           // title = Kategorie
+      description: v.surveyName ?? '',   // description = Umfragename
+      endDate: Number(v.endDate) || 0
     });
-    this.surveyService.addSurvey(model);
+    this.surveyService.addSurveyWithQuestions(survey, v);
+    this.surveyform.reset();
+    this.published.set(true);
+  }
+
+  closePublishedDialog() {
+    this.published.set(false);
+    this.router.navigate(['/']);
   }
 }
