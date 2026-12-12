@@ -2,9 +2,10 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SurveyService } from '../services/surveyService';
 import { SurveyResults } from '../survey-results/survey-results';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  imports: [SurveyResults, RouterLink],
+  imports: [SurveyResults, RouterLink, DatePipe],
   selector: 'app-single-survey',
   styleUrl: './single-survey.scss',
   templateUrl: './single-survey.html',

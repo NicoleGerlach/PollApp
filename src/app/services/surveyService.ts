@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 // import { SurveyModel } from '../models/survey.model';
 import { createClient, RealtimeChannel } from '@supabase/supabase-js'
-import { Survey, Question, Option } from '../interfaces/interface';
+import { Survey, Question, Option, CreateQuestion } from '../interfaces/interface';
 import { SurveyModel, QuestionModel, OptionModel } from '../models/surveymodel';
 import { CreateSurveyIf } from '../interfaces/interface';
 
@@ -16,7 +16,7 @@ export class SurveyService {
         "id": 0,
         "title": '',
         "description": '',
-        "endDate": 0,
+        "endDate": null,
         "context": '',
     })
 
@@ -29,7 +29,6 @@ export class SurveyService {
 
     constructor() {
         this.getAllSurveys();
-
         this.surveyChannel = this.supabase.channel('custom-all-channel')
             .on(
                 'postgres_changes',
@@ -66,6 +65,7 @@ export class SurveyService {
             .select('*')
             .order('position', { ascending: true })
         this.surveyList.set((response.data ?? []) as Survey[])
+        console.log('Rohdaten:', response.data)
     }
 
     async getSurveysById(id: number) {
@@ -133,12 +133,25 @@ export class SurveyService {
         return data?.id ?? null;
     }
 
-    async addQuestion(surveyId: number, v: CreateSurveyIf) {
+    // async addQuestion(surveyId: number, v: CreateSurveyIf) {
+    //     const model = new QuestionModel({
+    //         surveyId,
+    //         question: v.firstQuestion ?? '',
+    //         position: 0,
+    //         multiple: v.multipleAnswers ?? false
+    //     });
+    //     const { data, error } = await this.supabase
+    //         .from('questions').insert(model.getCleanAddJsonQuestion()).select().single();
+    //     console.log('question:', data, error);
+    //     return data?.id ?? null;
+    // }
+
+    async addQuestion(surveyId: number, q: CreateQuestion, position: number) {
         const model = new QuestionModel({
             surveyId,
-            question: v.firstQuestion ?? '',
-            position: 0,
-            multiple: v.multipleAnswers ?? false
+            question: q.question ?? '',
+            position,
+            multiple: q.multiple ?? false
         });
         const { data, error } = await this.supabase
             .from('questions').insert(model.getCleanAddJsonQuestion()).select().single();
@@ -146,20 +159,39 @@ export class SurveyService {
         return data?.id ?? null;
     }
 
-    async addOptions(questionId: number, v: CreateSurveyIf) {
-        const rows = [v.firstOption, v.secondOption]
+    // async addOptions(questionId: number, v: CreateSurveyIf) {
+    //     const rows = [v.firstOption, v.secondOption]
+    //         .filter((o): o is string => !!o)
+    //         .map((o, i) => new OptionModel({ questionId, option: o, position: i }).getCleanAddJsonOption());
+    //     const { error } = await this.supabase.from('options').insert(rows);
+    //     console.log('options:', error);
+    // }
+
+    async addOptions(questionId: number, options: (string | null)[] | null) {
+        const rows = (options ?? [])
             .filter((o): o is string => !!o)
             .map((o, i) => new OptionModel({ questionId, option: o, position: i }).getCleanAddJsonOption());
+        if (rows.length === 0) return;
         const { error } = await this.supabase.from('options').insert(rows);
         console.log('options:', error);
     }
 
-    async addSurveyWithQuestions(survey: SurveyModel, v: CreateSurveyIf) {
+    // async addSurveyWithQuestions(survey: SurveyModel, v: CreateSurveyIf) {
+    //     const surveyId = await this.addSurvey(survey);
+    //     if (!surveyId) return;
+    //     const questionId = await this.addQuestion(surveyId, v);
+    //     if (!questionId) return;
+    //     await this.addOptions(questionId, v);
+    // }
+
+    async addSurveyWithQuestions(survey: SurveyModel, questions: CreateQuestion[] | null) {
         const surveyId = await this.addSurvey(survey);
         if (!surveyId) return;
-        const questionId = await this.addQuestion(surveyId, v);
-        if (!questionId) return;
-        await this.addOptions(questionId, v);
+        for (const [qi, q] of (questions ?? []).entries()) {
+            const questionId = await this.addQuestion(surveyId, q, qi);
+            if (!questionId) continue;
+            await this.addOptions(questionId, q.options ?? []);
+        }
     }
 
     letterForOptions(index: number) {
@@ -187,5 +219,21 @@ export class SurveyService {
         const total = this.totalFor(question);
         if (!total) return 0;
         return Math.round((this.votesFor(option.id) / total) * 100);
+    }
+
+    daysLeft(endDate: string | null) {
+        if (!endDate) return null;
+        const days = Math.ceil((new Date(endDate).getTime() - Date.now()) / 86400000);
+        console.log('daysLeft:', days, 'for endDate:', endDate);
+        return days;
+    }
+
+    daysLeftLabel(endDate: string | null) {
+        console.log('daysLeftLabel aufgerufen mit:', endDate);
+        const days = this.daysLeft(endDate);
+        if (days === null) return '';
+        if (days < 0) return 'Ended';
+        if (days === 0) return 'Ends today';
+        return `Ends in ${days} ${days === 1 ? 'Day' : 'Days'}`;
     }
 }

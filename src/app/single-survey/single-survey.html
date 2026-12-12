@@ -6,7 +6,13 @@
             <!-- <button class="close-btn"></button> -->
         </span>
         <span class="date-category">
-            <p>Ends on {{surveyDetail().endDate}}</p>
+            <p>
+                @if (surveyDetail().endDate; as end) {
+                Ends on {{ end | date:'dd.MM.yyyy' }}
+                } @else {
+                No end date
+                }
+            </p>
             <p>Category: {{surveyDetail().title}}</p>
         </span>
         <h2>{{surveyDetail().description}}</h2>
@@ -16,15 +22,17 @@
             <li>
                 <p class="question-box__text">{{question.question}}</p>
                 @if(question.multiple) {
-                    <p class="question-box__hint">More than one answers are possible.</p>
+                <p class="question-box__hint">More than one answers are possible.</p>
                 }
                 <div class="option-box">
                     @for(option of question.options ?? []; track option.id; let i = $index) {
                     <label>
                         @if (question.multiple) {
-                        <input type="checkbox" [value]="option.id" (change)="surveyService.saveAnswers(question.id, option.id)">
+                        <input type="checkbox" [value]="option.id"
+                            (change)="surveyService.saveAnswers(question.id, option.id)">
                         } @else {
-                        <input type="radio" [name]="'question-' + question.id" [value]="option.id" (change)="surveyService.saveAnswers(question.id, option.id)">
+                        <input type="radio" [name]="'question-' + question.id" [value]="option.id"
+                            (change)="surveyService.saveAnswers(question.id, option.id)">
                         }
                         <span class="option-box__letter">{{ surveyService.letterForOptions(i)}}.</span>
                         <span class="option-box__text">{{ option.option }}</span>

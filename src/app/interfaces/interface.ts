@@ -2,16 +2,16 @@ export interface Survey {
     id: number;
     title: string;
     description: string;
-    endDate: number;
+    endDate: string | null;
     context: string;
 }
 
 export interface Question {
     id: number;
     surveyId: number;
-    question: string;
+    question: string | null;
     position: number;
-    multiple: boolean;
+    multiple: boolean | null;
     options?: Option[];
 }
 
@@ -22,13 +22,20 @@ export interface Option {
     position: number;
 }
 
+export interface CreateQuestion {
+    question: string | null;
+    multiple: boolean | null;
+    options: (string | null)[] | null;
+}
+
 export interface CreateSurveyIf {
     surveyName: string | null;
     category: string | null;
     endDate: string | null;
     description: string | null;
-    multipleAnswers: boolean | null;
-    firstQuestion: string | null;
-    firstOption: string | null;
-    secondOption: string | null;
-}
+    // multipleAnswers: boolean | null;
+    // firstQuestion: string | null;
+    // firstOption: string | null;
+    // secondOption: string | null;
+    questions: CreateQuestion[] | null;
+    }

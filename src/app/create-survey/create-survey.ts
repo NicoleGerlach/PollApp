@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Output, inject, signal } from '@angular/core';
-import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, FormControl, Validators, ReactiveFormsModule, FormArray } from '@angular/forms';
 // import { Header } from '../shared/header/header';
 import { SurveyModel } from '../models/surveymodel';
 import { SurveyService } from '../services/surveyService';
@@ -19,6 +19,7 @@ export class CreateSurvey {
   categories = ['Office', 'Health & Wellness', 'Travel & Mobility', 'Sustainability & Environment'];
   published = signal(false);
   router = inject(Router);
+  questions = new FormArray([this.newQuestion()]);
 
   @Output() closed = new EventEmitter<void>();
 
@@ -27,11 +28,23 @@ export class CreateSurvey {
     category: new FormControl('', { validators: [Validators.required] }),
     endDate: new FormControl(''),
     description: new FormControl(''),
-    multipleAnswers: new FormControl(false),
-    firstQuestion: new FormControl('', { validators: [Validators.required, Validators.minLength(4)] }),
-    firstOption: new FormControl('', { validators: [Validators.required, Validators.minLength(3)] }),
-    secondOption: new FormControl('', { validators: [Validators.required, Validators.minLength(3)] })
+    questions: this.questions
+    // multipleAnswers: new FormControl(false),
+    // firstQuestion: new FormControl('', { validators: [Validators.required, Validators.minLength(4)] }),
+    // firstOption: new FormControl('', { validators: [Validators.required, Validators.minLength(3)] }),
+    // secondOption: new FormControl('', { validators: [Validators.required, Validators.minLength(3)] })
   });
+
+  newQuestion() {
+    return new FormGroup({
+      question: new FormControl('', { validators: [Validators.required, Validators.minLength(4)] }),
+      multiple: new FormControl(false),
+      options: new FormArray([
+        new FormControl('', { validators: [Validators.required, Validators.minLength(3)] }),
+        new FormControl('', { validators: [Validators.required, Validators.minLength(3)] })
+      ])
+    });
+  }
 
   resetInput(name: string) {
     this.surveyform.get(name)?.reset();
@@ -59,9 +72,10 @@ export class CreateSurvey {
     const survey = new SurveyModel({
       title: v.category ?? '',           // title = Kategorie
       description: v.surveyName ?? '',   // description = Umfragename
-      endDate: Number(v.endDate) || 0
+      endDate: v.endDate ?? null, // endDate = Enddatum
     });
-    this.surveyService.addSurveyWithQuestions(survey, v);
+    // this.surveyService.addSurveyWithQuestions(survey, v);
+    this.surveyService.addSurveyWithQuestions(survey, v.questions ?? []);
     this.surveyform.reset();
     this.published.set(true);
   }
@@ -70,4 +84,31 @@ export class CreateSurvey {
     this.published.set(false);
     this.router.navigate(['/']);
   }
+
+  getOptions(qi: number) {
+    return this.questions.at(qi).get('options') as FormArray;
+  }
+
+  addQuestion() {
+    console.log('Der button wurde gedrückt');
+    this.questions.push(this.newQuestion());
+  }
+
+  addOption(qi: number) {
+    this.getOptions(qi).push(new FormControl('', { validators: [Validators.required, Validators.minLength(3)] }));
+  }
+
+  removeQuestion(qi: number) {
+    this.questions.removeAt(qi);
+  }
+
+  removeOption(qi: number, oi: number) {
+    this.getOptions(qi).removeAt(oi);
+  }
+
+  // daysLeft(endDate: string | null) {
+  //   if (!endDate) return null;
+  //   const days = Math.ceil((new Date(endDate).getTime() - Date.now()) / 86400000);
+  //   return days;
+  // }
 }
