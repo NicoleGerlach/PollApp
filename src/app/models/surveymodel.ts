@@ -11,7 +11,7 @@ export class SurveyModel implements Survey {
         this.id = data.id ?? 0;
         this.title = data.title ?? '';
         this.description = data.description ?? '';
-        this.endDate = data.endDate ?? null;
+        this.endDate = data.endDate || null;
         this.context = data.context ?? '';
     }
 

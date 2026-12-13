@@ -75,6 +75,11 @@ textarea {
     height: 100px;
 }
 
+input.ng-touched.ng-invalid,
+textarea.ng-touched.ng-invalid {
+    border: solid, 3px v.$color-text-orange-dark;
+}
+
 .btn-delete {
     padding-right: 20px;
 }
@@ -177,4 +182,9 @@ textarea {
 .close-btn-published {
     background-color: unset !important;
     margin-right: 24px;
+}
+
+.error {
+    color: v.$color-text-orange-dark;
+    margin: 2px 0;
 }

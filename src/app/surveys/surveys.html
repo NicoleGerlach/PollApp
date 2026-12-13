@@ -2,18 +2,22 @@
     <h2>Your surveys</h2>
     <h3>Ending soon surveys</h3>
     <div class="card-horiz-grid">
-        @for(item of surveyList(); track item.id; let index = $index) {
+        @for(item of endingSoon(); track item.id) {
         <a [routerLink]="['/survey', item.id]" class="card-horiz">
             <p class="card-horiz__category">{{item.title}}</p>
             <h4 class="card-horiz__title">{{item.description}}</h4>
-            <p class="card-horiz__badge">{{surveyService.daysLeftLabel(item.endDate)}}</p>
+            <p class="card-horiz__badge">
+                @if (item.endDate; as end) {
+                {{ surveyService.daysLeftLabel(item.endDate)}}
+                } @else {No end date}
+            </p>
         </a>
         }
     </div>
     <article class="button__box">
         <article class="button__wrapper">
-            <p class="button__active">Active survey</p>
-            <p class="button__past">Past survey</p>
+            <button class="button__active" (click)="setStatus('active')">Active survey</button>
+            <button class="button__past" (click)="setStatus('past')">Past survey</button>
         </article>
         <button class="button__categories" (click)="toggleCategories()">Sort by categories
             <svg class="arrow" viewBox="5 8 15 8" aria-hidden="true">
@@ -31,11 +35,16 @@
         }
     </article>
     <div class="card-vert-grid">
-        @for(item of filteredSurveys(); track item.id; let index = $index) {
+        @for(item of visibleSurveys(); track item.id; let index = $index) {
         <a [routerLink]="['/survey', item.id]" class="card-vert">
             <p class="card-vert__category">{{item.title}}</p>
             <h4 class="card-vert__title">{{item.description}}</h4>
-            <p class="card-vert__badge">{{surveyService.daysLeftLabel(item.endDate)}}</p>
+            <!-- <p class="card-vert__badge">{{surveyService.daysLeftLabel(item.endDate)}}</p> -->
+            <p class="card-vert__badge">
+                @if (item.endDate; as end) {
+                {{ surveyService.daysLeftLabel(item.endDate)}}
+                } @else {No end date}
+            </p>
         </a>
         }
     </div>

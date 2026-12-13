@@ -16,7 +16,7 @@ export class SurveyService {
         "id": 0,
         "title": '',
         "description": '',
-        "endDate": null,
+        "endDate": '',
         "context": '',
     })
 
@@ -224,16 +224,25 @@ export class SurveyService {
     daysLeft(endDate: string | null) {
         if (!endDate) return null;
         const days = Math.ceil((new Date(endDate).getTime() - Date.now()) / 86400000);
-        console.log('daysLeft:', days, 'for endDate:', endDate);
         return days;
     }
 
     daysLeftLabel(endDate: string | null) {
-        console.log('daysLeftLabel aufgerufen mit:', endDate);
         const days = this.daysLeft(endDate);
         if (days === null) return '';
         if (days < 0) return 'Ended';
         if (days === 0) return 'Ends today';
         return `Ends in ${days} ${days === 1 ? 'Day' : 'Days'}`;
+    }
+
+    isActive(survey: Survey) {
+        const days = this.daysLeft(survey.endDate)
+        return days == null || days >= 0;
+    }
+
+    isEndingSoon(endDate: string | null) {
+        const days = this.daysLeft(endDate);
+        if(days === null) return false;
+        return days >= 0 && days <= 5;
     }
 }

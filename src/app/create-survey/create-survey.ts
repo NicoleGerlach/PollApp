@@ -72,7 +72,7 @@ export class CreateSurvey {
     const survey = new SurveyModel({
       title: v.category ?? '',           // title = Kategorie
       description: v.surveyName ?? '',   // description = Umfragename
-      endDate: v.endDate ?? null, // endDate = Enddatum
+      endDate: v.endDate || null, // endDate = Enddatum
     });
     // this.surveyService.addSurveyWithQuestions(survey, v);
     this.surveyService.addSurveyWithQuestions(survey, v.questions ?? []);
@@ -90,7 +90,6 @@ export class CreateSurvey {
   }
 
   addQuestion() {
-    console.log('Der button wurde gedrückt');
     this.questions.push(this.newQuestion());
   }
 
@@ -105,10 +104,4 @@ export class CreateSurvey {
   removeOption(qi: number, oi: number) {
     this.getOptions(qi).removeAt(oi);
   }
-
-  // daysLeft(endDate: string | null) {
-  //   if (!endDate) return null;
-  //   const days = Math.ceil((new Date(endDate).getTime() - Date.now()) / 86400000);
-  //   return days;
-  // }
 }

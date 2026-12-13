@@ -14,6 +14,7 @@ export class Surveys {
   categoriesOpen = signal(false);
   filterCategory = signal('all');
   categories = ['Office', 'Health & Wellness', 'Travel & Mobility', 'Sustainability & Environment'];
+  statusFilter = signal<'all' | 'active' | 'past'>('all');
 
   toggleCategories() {
     this.categoriesOpen.update(open => !open);
@@ -28,6 +29,22 @@ export class Surveys {
     const filter = this.filterCategory();
     if (filter === 'all') return this.surveyList();
     return this.surveyList().filter(s => s.title === filter);
-
   })
+
+  setStatus(status: 'all' | 'active' | 'past') {
+    this.statusFilter.set(status);
+  }
+
+  visibleSurveys = computed(() => {
+    const all = this.filteredSurveys();
+    const status = this.statusFilter();
+    if(status === 'all') return all;
+    if(status === 'active') return all.filter(s => this.surveyService.isActive(s));
+    return all.filter(s => !this.surveyService.isActive(s))
+  });
+
+  endingSoon = computed(() =>
+    this.surveyList().filter(s => this.surveyService.isEndingSoon(s.endDate))
+    .sort((a, b) => (a.endDate ?? '').localeCompare(b.endDate ?? ''))
+  );
 }
