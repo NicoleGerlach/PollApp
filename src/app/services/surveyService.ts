@@ -26,6 +26,7 @@ export class SurveyService {
     votes = signal<Map<number, number>>(new Map());
     currentSurveyId = signal<number | null>(null);
     surveyChannel;
+    showCreateDialog = signal(false);
 
     constructor() {
         this.getAllSurveys();

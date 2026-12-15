@@ -1,18 +1,36 @@
 @use '../abstracts/variables' as v;
 @use '../base/fonts';
 
-.create-survey {
-    background-color: v.$color-bg-dark;
-    height: 100vh;
-    border-radius: 5px 100px 5px 5px;
-    padding: 40px 25px 32px;
-    overflow-y: auto;
+main.dialog {
     position: fixed;
-    // inset: 0;
     top: 154px;
     right: 0;
     bottom: 0;
     left: 0;
+    display: flex;
+    // align-items: center;
+    // justify-content: center;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 24px;
+}
+
+.dialog {
+    background-color: white;
+}
+
+.create-survey {
+    background-color: v.$color-bg-dark;
+    // height: 100vh;
+    border-radius: 5px 100px 5px 5px;
+    padding: 40px 25px 32px;
+    // overflow-y: auto;
+    // position: fixed;
+    // // inset: 0;
+    // top: 154px;
+    // right: 0;
+    // bottom: 0;
+    // left: 0;
 }
 
 .draft-box {
@@ -68,11 +86,18 @@ textarea {
     border-radius: 5px 20px 5px 5px;
     height: 28px;
     width: 90%;
-    border: none;
+    border: solid 3px v.$color-bg-purple;
+    outline: none;
 }
 
 textarea {
     height: 100px;
+    resize: none;
+}
+
+input:focus,
+textarea:focus {
+    background-color: v.$color-bg-input;
 }
 
 input.ng-touched.ng-invalid,
@@ -187,4 +212,8 @@ textarea.ng-touched.ng-invalid {
 .error {
     color: v.$color-text-orange-dark;
     margin: 2px 0;
+}
+
+.input-box--error {
+    color: v.$color-text-orange-dark;
 }

@@ -50,6 +50,15 @@ export class CreateSurvey {
     this.surveyform.get(name)?.reset();
   }
 
+  resetQuestion(qi: number) {
+    const group = this.questions.at(qi) as FormGroup;
+    group.get('question')?.reset();
+  }
+
+  resetOption(qi: number, oi: number) {
+    this.getOptions(qi).at(oi).reset();
+  }
+
   toggleCategories() {
     this.categoriesOpen.update(open => !open);
   }
@@ -97,11 +106,28 @@ export class CreateSurvey {
     this.getOptions(qi).push(new FormControl('', { validators: [Validators.required, Validators.minLength(3)] }));
   }
 
-  removeQuestion(qi: number) {
-    this.questions.removeAt(qi);
+  // removeQuestion(qi: number) {
+  //   this.questions.removeAt(qi);
+  // }
+
+  // removeOption(qi: number, oi: number) {
+  //   this.getOptions(qi).removeAt(oi);
+  // }
+
+  hasError(name: string) {
+    const control = this.surveyform.get(name);
+    return !!control && control.touched && control.invalid;
   }
 
-  removeOption(qi: number, oi: number) {
-    this.getOptions(qi).removeAt(oi);
+  hasQuestionError(qi: number) {
+    const group = this.questions.at(qi) as FormGroup;
+    const questionControl = group.get('question');
+    return !!questionControl && questionControl.touched && questionControl.invalid;
   }
+
+  hasOptionError(qi: number, oi: number) {
+    const optionControl = this.getOptions(qi).at(oi);
+    return !!optionControl && optionControl.touched && optionControl.invalid;
+  }
+
 }

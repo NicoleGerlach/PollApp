@@ -19,10 +19,12 @@ export class Home {
   }
 
   openCreateSurveyDialog() {
-    this.showCreateSurveyDialog.set(true);
+    this.surveyService.showCreateDialog.set(true);
+    // document.body.style.overflow = 'hidden';
   }
 
   closeCreateSurveyDialog() {
-    this.showCreateSurveyDialog.set(false);
+    this.surveyService.showCreateDialog.set(false);
+    // document.body.style.overflow = '';
   }
 }
