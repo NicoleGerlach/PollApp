@@ -20,6 +20,7 @@ export interface Option {
     questionId: number;
     option: string;
     position: number;
+    // session: string;
 }
 
 export interface CreateQuestion {

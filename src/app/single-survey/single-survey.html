@@ -29,10 +29,10 @@
                     <label>
                         @if (question.multiple) {
                         <input type="checkbox" [value]="option.id"
-                            (change)="surveyService.saveAnswers(question.id, option.id)">
+                            (change)="surveyService.saveAnswers(question.id, option.id, $any($event.target).checked)">
                         } @else {
                         <input type="radio" [name]="'question-' + question.id" [value]="option.id"
-                            (change)="surveyService.saveAnswers(question.id, option.id)">
+                            (change)="surveyService.saveRadioAnswer(question.id, option.id)">
                         }
                         <span class="option-box__letter">{{ surveyService.letterForOptions(i)}}.</span>
                         <span class="option-box__text">{{ option.option }}</span>

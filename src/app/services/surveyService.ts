@@ -23,6 +23,7 @@ export class SurveyService {
     questionList = signal<Question[]>([])
     optionList = signal<Option[]>([])
     optionId = signal<number>(0)
+    sessionId = String(Date.now())
     votes = signal<Map<number, number>>(new Map());
     currentSurveyId = signal<number | null>(null);
     surveyChannel;
@@ -102,11 +103,37 @@ export class SurveyService {
         this.countVotes(response.data ?? []);
     }
 
-    async saveAnswers(questionId: number, optionId: number) {
-        const { error } = await this.supabase
-            .from('answers')
-            .insert({ question_id: questionId, option_id: optionId })
-        console.log('insert:', error);
+    // async saveAnswers(questionId: number, optionId: number) {
+    //     const { error } = await this.supabase
+    //         .from('answers')
+    //         .insert({ question_id: questionId, option_id: optionId })
+    //     console.log('insert:', error);
+    //     await this.reloadAnswers();
+    // }
+
+    async saveAnswers(questionId: number, optionId: number, isChecked: boolean) {
+        const error = isChecked
+            ? (await this.supabase.from('answers').insert({
+                question_id: questionId,
+                option_id: optionId,
+                session_id: this.sessionId
+            })).error
+            : (await this.supabase.from('answers')
+                .delete()
+                .eq('question_id', questionId)
+                .eq('option_id', optionId)
+                .eq('session_id', this.sessionId)).error;
+
+        console.log('setAnswer:', error);
+        await this.reloadAnswers();
+    }
+
+    async saveRadioAnswer(questionId: number, optionId: number) {
+        await this.supabase.from('answers')
+            .delete().eq('question_id', questionId).eq('session_id', this.sessionId);
+        await this.supabase.from('answers').insert({
+            question_id: questionId, option_id: optionId, session_id: this.sessionId
+        });
         await this.reloadAnswers();
     }
 
@@ -243,7 +270,7 @@ export class SurveyService {
 
     isEndingSoon(endDate: string | null) {
         const days = this.daysLeft(endDate);
-        if(days === null) return false;
+        if (days === null) return false;
         return days >= 0 && days <= 5;
     }
 }

@@ -6,7 +6,7 @@ body {
 }
 
 .home {
-    padding: 0 16px;
+    padding: 160px 16px 0;
     background-color: v.$color-bg-dark;
     color: v.$color-text-inverse;
 }
@@ -44,4 +44,10 @@ body {
 
 .home a {
     text-decoration: none;
+}
+
+@media (min-width: 990px) {
+    .poll-app.img {
+        max-width: 420px;
+    }
 }

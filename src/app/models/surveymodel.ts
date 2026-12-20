@@ -55,12 +55,14 @@ export class OptionModel implements Option {
     questionId: number;
     option: string;
     position: number;
+    // session: string;
 
     constructor(data: Partial<Option> = {}) {
         this.id = data.id ?? 0;
         this.questionId = data.questionId ?? 0;
         this.option = data.option ?? '';
         this.position = data.position ?? 0;
+        // this.session = data.session ?? '';
     }
 
     getCleanAddJsonOption() {
