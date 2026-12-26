@@ -2,33 +2,98 @@
 @use '../base/fonts';
 
 .survey-results {
-    margin: 0 30px
+  margin: 0 30px
 }
 
-button {
-    display: flex;
-    align-items: center;
-    border: unset;
-    background-color: unset;
-    font-size: 18px;
-    font-weight: 700;
-    gap: 4px;
-    cursor: pointer;
+.results-toggle {
+  // display: flex;
+  display: inline-flex;
+  align-items: center;
+  border: unset;
+  background-color: unset;
+  font-size: 18px;
+  font-weight: 700;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: v.$color-hover-purple-bright;
+
+    .arrow {
+      fill: v.$color-hover-orange;
+    }
+  }
+}
+
+.results-toggle__label {
+  position: relative;
+  display: inline-block;
+
+  width: 8.5em;
+}
+
+.results-toggle__text {
+  // white-space: nowrap;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.is-base {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 1;                 /* hält die Breite, kein absolute */
+}
+
+.is-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  // white-space: nowrap;
+  opacity: 0;
+}
+
+.results-toggle__label.is-closed .is-base {
+  opacity: 0;
+}
+
+.results-toggle__label.is-closed .is-overlay {
+  opacity: 1;
+}
+
+.arrow {
+  transition: transform 1s ease;
+}
+
+.arrow--open {
+  transform: rotate(-180deg);
+}
+
+.survey-results-box {
+  opacity: 1;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  overflow: hidden;
+}
+
+.survey-results-box.is-hidden {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .results-headline {
-    display: flex;
+  display: flex;
 
-    &__h2 {
-        color: v.$color-text;
-        font-size: 32px;
-        padding: 24px 0 16px;
-    }
+  &__h2 {
+    color: v.$color-text;
+    font-size: 32px;
+    padding: 24px 0 16px;
+  }
 
-    &__live {
-        text-transform: uppercase;
-        color: v.$color-text-orange-middle;
-    }
+  &__live {
+    text-transform: uppercase;
+    color: v.$color-text-orange-middle;
+  }
 }
 
 .question-box {

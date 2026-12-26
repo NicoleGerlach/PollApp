@@ -24,6 +24,10 @@ export class Surveys {
     this.filterCategory.set(category);
     this.categoriesOpen.set(false);
   }
+  
+  selectedCategoryLabel() {
+    return this.filterCategory() === this.filterCategory();
+  }
 
   filteredSurveys = computed(() => {
     const filter = this.filterCategory();

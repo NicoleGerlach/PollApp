@@ -4,6 +4,7 @@
 $purple-900: #221227;
 $purple-800: #35273a;
 $purple-400: #8e7099;
+$purple-300: #f4e9fb;
 $purple-200: #faf5fe;
 $purple-100: #fefdff;
 
@@ -68,3 +69,10 @@ $color-badge: $orange-300;
 // Chekcbox / Bar
 $color-checkbox-checked:    $orange-500;
 $color-bar-filled:          $orange-500;
+
+// Hover
+$color-hover-purple:        $purple-300;
+$color-hover-purple-bright: $purple-200;
+$color-hover-btn:           rgba($purple-200, 0.20);
+$color-hover-orange-bright: $orange-300;
+$color-hover-orange:        $orange-500;
