@@ -14,65 +14,72 @@ $orange-500: #ffb770;
 $orange-700: #d79451;
 $orange-800: #ee9236;
 
-$white:    #ffffff;
-$gray-200: #ededed;
-$gray-300: #d9d9d9;
+$white:      #ffffff;
+$gray-200:   #ededed;
+$gray-300:   #d9d9d9;
+
+$brown-500:  #765c56;
+$brown-700:  #4c3a36;
 
 // ─────────────────────────────────────────────────────────────
 // 2. Rollen — was wo benutzt wird
 // ─────────────────────────────────────────────────────────────
 
 // Hintergründe
-$color-bg-bright:   $white;
-$color-bg:          $purple-200;
-$color-bg-dark:     $purple-800;
-$color-bg-card:     rgba($purple-400, 0.08);
-$color-bg-purple:   rgba($purple-400, 0.16);
-$color-bg-input:    $orange-100;
-$color-surface:     $purple-100;
-$color-surface-alt: $gray-200;
+$color-bg-bright:               $white;
+$color-bg:                      $purple-200;
+$color-bg-dark:                 $purple-800;
+$color-bg-card:                 rgba($purple-400, 0.08);
+$color-bg-purple:               rgba($purple-400, 0.16);
+$color-bg-input:                $orange-100;
+$color-bg-orange:               $orange-300;
+$color-surface:                 $purple-100;
+$color-surface-alt:             $gray-200;
 
 // Text
-$color-text:                $purple-900;
-$color-text-purple:         $purple-800;
-$color-text-form:           $purple-100;
-$color-text-inverse:        $white;
-$color-text-orange:         $orange-300;
-$color-text-orange-middle:  $orange-500;
-$color-text-orange-dark:    $orange-800;
+$color-text:                    $purple-900;
+$color-text-purple:             $purple-800;
+$color-text-form:               $purple-100;
+$color-text-inverse:            $white;
+$color-text-orange:             $orange-300;
+$color-text-orange-middle:      $orange-500;
+$color-text-orenage-percent:    $orange-700;
+$color-text-orange-dark:        $orange-800;
 
 // Rahmen
-$color-border-purple: $purple-800;
+$color-border-purple:           $purple-800;
 
 // Buttons
-$color-button-primary:       $orange-500;
-$color-button-primary-hover: $orange-700;
-$color-button-secondary:     $orange-100;
-$color-button-close:         rgba($orange-500, 0.30);
+$color-button-primary:          $orange-500;
+$color-button-primary-hover:    $orange-700;
+$color-button-secondary:        $orange-100;
+$color-button-close:            rgba($orange-500, 0.30);
+$color-button-bg:               $brown-500;
 
 // Tertiary-Button (auf dunklem Grund) -Add answer
-$color-button-tertiary:       $purple-900;
-$color-button-tertiary-hover: $purple-800;
-$color-button-tertiary-text:  $white;
+$color-button-tertiary:         $purple-900;
+$color-button-tertiary-hover:   $purple-800;
+$color-button-tertiary-text:    $white;
 
 // Filter (Active / Past survey)
-$color-filter-bg:          $orange-300;
-$color-filter-bg-inactive: $orange-100;
+$color-filter-bg:               $orange-300;
+$color-filter-bg-inactive:      $orange-100;
 
 // Survey-Status
-$color-status-published: $orange-500;
-$color-status-draft:     $orange-300;
+$color-status-published:        $orange-500;
+$color-status-draft:            $orange-300;
 
 // Badge
-$color-badge: $orange-300;
+$color-badge:                   $orange-300;
 
 // Chekcbox / Bar
-$color-checkbox-checked:    $orange-500;
-$color-bar-filled:          $orange-500;
+$color-checkbox-checked:        $orange-500;
+$color-bar-filled:              $orange-500;
 
 // Hover
-$color-hover-purple:        $purple-300;
-$color-hover-purple-bright: $purple-200;
-$color-hover-btn:           rgba($purple-200, 0.20);
-$color-hover-orange-bright: $orange-300;
-$color-hover-orange:        $orange-500;
+$color-hover-purple:            $purple-300;
+$color-hover-purple-bright:     $purple-200;
+$color-hover-btn:               rgba($purple-200, 0.20);
+$color-hover-orange-bright:     $orange-300;
+$color-hover-orange:            $orange-500;
+$color-hover-btn-brown:         $brown-700;

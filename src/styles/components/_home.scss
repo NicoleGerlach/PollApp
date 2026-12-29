@@ -11,8 +11,17 @@ body {
     color: v.$color-text-inverse;
 }
 
+.home-box {
+    max-width: 1218px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+}
+
 .home .headline {
-    font-size: 56px;
+    font-size: clamp(3.5rem, 2.714rem + 3.929vw, 6.25rem);
+    line-height: clamp(3.125rem, 2.429rem + 3.482vw, 5.563rem);
     text-transform: capitalize;
     // margin: 54px 0 0 0;
     margin: unset;
@@ -20,13 +29,14 @@ body {
 
 .home .text {
     // font-family: 'Mulish';
-    font-size: 18px;
+    font-size: clamp(1.125rem, 1.018rem + 0.536vw, 1.5rem);
     margin: 0;
 }
 
 .poll-app-img {
     width: 100%;
-    margin: 24px 0;
+    max-width: 420px;
+    margin: 24px auto;
 }
 
 .button-container {
@@ -42,12 +52,64 @@ body {
     transition: fill 0.3s ease;
 }
 
+// .desktop-only {
+//     display: none;
+// }
+
 .home a {
     text-decoration: none;
 }
 
 @media (min-width: 990px) {
-    .poll-app.img {
-        max-width: 420px;
+    .home-box {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
     }
+
+    .home .headline,
+    .home .text,
+    .home .button-container {
+        grid-column: 1;
+    }
+
+    .home picture {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        order: 0;
+    }
+
+    .button-container {
+        justify-content: flex-start;
+        margin: 40px 0 0;
+    }
+
+    .btn-desktop-only {
+    position: relative;
+    transition: padding-right 0.3s ease;
+
+    &:hover {
+        padding-right: 40px;
+        background-color: v.$color-button-primary;
+
+        .swipe {
+            opacity: 1;
+
+            & path {
+                fill: v.$color-bg-dark;
+            }
+        }
+    }
+}
+
+.swipe {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+    right: 12px;
+
+    & path {
+        fill: v.$color-button-primary;
+        transition: fill 0.6s ease-in-out;
+    }
+}
 }

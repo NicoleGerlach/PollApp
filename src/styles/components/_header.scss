@@ -2,14 +2,19 @@
 @use '../base/fonts';
 
 .header {
+    width: 100vw;
+    max-width: 1218px;
     height: 54px;
     display: flex;
-    gap: 7px;
+    justify-content: space-between;
     background-color: v.$color-bg-bright;
     padding: 48px 16px 54px 16px;
 
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 100;
 }
 
@@ -26,4 +31,16 @@
     line-height: 16px;
     letter-spacing: 3%;
     margin: 0;
+}
+
+.logo-box {
+    display: flex;
+    gap: 7px;
+}
+
+@media(min-width: 990px) {
+    .header {
+        margin: 40px auto 92px auto;
+        padding: unset;
+    }
 }

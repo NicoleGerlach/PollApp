@@ -28,10 +28,10 @@
                     @for(option of question.options ?? []; track option.id; let i = $index) {
                     <label>
                         @if (question.multiple) {
-                        <input type="checkbox" [value]="option.id"
+                        <input type="checkbox" [value]="option.id" [disabled]="!surveyService.canVote(surveyDetail())"
                             (change)="surveyService.saveAnswers(question.id, option.id, $any($event.target).checked)">
                         } @else {
-                        <input type="radio" [name]="'question-' + question.id" [value]="option.id"
+                        <input type="radio" [name]="'question-' + question.id" [value]="option.id" [disabled]="!surveyService.canVote(surveyDetail())"
                             (change)="surveyService.saveRadioAnswer(question.id, option.id)">
                         }
                         <span class="option-box__letter">{{ surveyService.letterForOptions(i)}}.</span>
@@ -43,7 +43,8 @@
             }
         </ol>
         <a routerLink="/" class="btn btn-complete">Complete
-            <img src="/assets/img/pollapp_confirm.svg">
+            <span class="btn-status__text">survey</span>
+            <img class="btn-status__icon" src="/assets/img/pollapp_confirm.svg">
         </a>
     </section>
     <app-survey-results></app-survey-results>

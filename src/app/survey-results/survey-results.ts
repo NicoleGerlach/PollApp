@@ -13,10 +13,6 @@ export class SurveyResults {
   resultsOpen = signal(true)
   labelVisible = signal(true)
 
-  // toggleResults() {
-  //   this.resultsOpen.update(open => !open);
-  // }
-
   toggleResults() {
   this.labelVisible.set(false);
   setTimeout(() => {

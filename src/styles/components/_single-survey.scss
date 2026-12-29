@@ -4,6 +4,7 @@
 .single-survey {
   background-color: v.$color-bg-bright;
   color: v.$color-bg-dark;
+  max-width: 1218px;
 }
 
 .close-box {
@@ -55,8 +56,8 @@
 }
 
 h2 {
-  font-size: 48px;
-  line-height: 42px;
+  font-size: clamp(3rem, 2.857rem + 0.714vw, 3.5rem);
+  line-height: clamp(2.625rem, 2.482rem + 0.714vw, 3.125rem);
   color: v.$color-text-orange-dark;
 }
 
@@ -67,15 +68,24 @@ h2 {
   border-radius: 0 100px 0 0;
   margin: 160px 16px 56px;
   padding: 43px 11.5px 40px;
+
+  >p {
+    padding: clamp(1.5rem, 1.786rem + -1.429vw, 0.5rem) 0 40px;
+    margin: unset;
+  }
 }
 
 .question-box {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   padding-left: 4px;
   margin: unset;
   list-style: none;
   counter-reset: question;
 
   &__text {
+    font-size: 18px;
     margin: unset;
     padding-left: 22px;
   }
@@ -101,12 +111,13 @@ li,
 .option-box {
   display: flex;
   flex-direction: column;
-  padding: 24px 0 24px 8px;
+  padding: 24px 0 0 8px;
+  gap: clamp(0.5rem, 0.482rem + 0.089vw, 0.563rem);
 
   &__text {
     font-size: 16px;
     font-weight: 400;
-    margin-bottom: 9px;
+    // margin-bottom: 9px;
   }
 }
 
@@ -157,7 +168,17 @@ input[type="radio"]:checked::after {
 }
 
 .btn-complete {
-  margin: 0 11px 0 auto
+  margin: clamp(1.5rem, 2.786rem + -1.429vw, 2.5rem) 11px 0 auto
+}
+
+.btn-status {
+  &__text {
+    display: none;
+  }
+
+  &__icon {
+    display: block;
+  }
 }
 
 .question-box>li {
@@ -170,5 +191,51 @@ input[type="radio"]:checked::after {
   content: counter(question) ".";
   position: absolute;
   left: 0;
+  font-size: 18px;
   font-weight: 700;
+}
+
+@media (min-width: 990px) {
+  .single-survey {
+    // display: flex;
+    display: grid;
+    grid-template-columns: 1fr 315px;
+    align-items: end;
+    margin: 127px auto 42px;
+    padding: unset;
+  }
+
+  .question-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    // gap: 24px;
+  }
+
+  .questions {
+    padding: 40px;
+    margin: unset;
+  }
+
+  .btn-complete {
+    background-color: v.$color-button-bg;
+    gap: 4px;
+
+    &:hover {
+      background-color: v.$color-hover-btn-brown;
+    }
+  }
+
+  .btn-status {
+  &__text {
+    display: block;
+  }
+
+  &__icon {
+    display: none;
+  }
+}
+
+  .close-btn {
+    display: none;
+  }
 }

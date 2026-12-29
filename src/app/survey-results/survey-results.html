@@ -1,8 +1,5 @@
 <main class="survey-results">
     <button class="results-toggle" type="button" (click)="toggleResults()">
-        <!-- <span class="results-toggle__label" [class.is-fading]="!labelVisible()">
-            {{ resultsLabel }}
-        </span> -->
         <span class="results-toggle__label" [class.is-closed]="!resultsOpen()">
             <span class="results-toggle__text is-base">Close results</span>
             <span class="results-toggle__text is-overlay">See results</span>
@@ -18,19 +15,19 @@
                 <span class="results-headline__live">live</span>
             </h2>
         </div>
-        <ol class="question-box">
+        <ol class="question-box-results">
             @for(question of question(); track question.id; let index = $index) {
             <li>
                 <p class="question-box__text">{{question.question}}</p>
-                <div class="option-box">
+                <div class="option-box-results">
                     @for(option of question.options ?? []; track option.id; let i = $index) {
-                    <div class="option-box__evaluation">
-                        <span class="option-box__letter">{{ surveyService.letterForOptions(i) }}</span>
-                        <div class="option-box__bar">
-                            <div class="option-box__fill" [style.width.%]="surveyService.percent(question, option)">
+                    <div class="option-box-results__evaluation">
+                        <span class="option-box-results__letter">{{ surveyService.letterForOptions(i) }}</span>
+                        <div class="option-box-results__bar">
+                            <div class="option-box-results__fill" [style.width.%]="surveyService.percent(question, option)">
                             </div>
                         </div>
-                        <span>{{surveyService.percent(question, option)}}%</span>
+                        <span class="percent">{{surveyService.percent(question, option)}}%</span>
                     </div>
                     }
                 </div>

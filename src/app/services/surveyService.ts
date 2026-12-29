@@ -112,10 +112,11 @@ export class SurveyService {
     // }
 
     async saveAnswers(questionId: number, optionId: number, isChecked: boolean) {
+        const survey = this.surveyDetail();
+        if (!this.canVote(survey)) return;
         const error = isChecked
             ? (await this.supabase.from('answers').insert({
-                question_id: questionId,
-                option_id: optionId,
+                question_id: questionId, option_id: optionId,
                 session_id: this.sessionId
             })).error
             : (await this.supabase.from('answers')
@@ -123,12 +124,13 @@ export class SurveyService {
                 .eq('question_id', questionId)
                 .eq('option_id', optionId)
                 .eq('session_id', this.sessionId)).error;
-
         console.log('setAnswer:', error);
         await this.reloadAnswers();
     }
 
     async saveRadioAnswer(questionId: number, optionId: number) {
+        const survey = this.surveyDetail();
+        if (!this.canVote(survey)) return;
         await this.supabase.from('answers')
             .delete().eq('question_id', questionId).eq('session_id', this.sessionId);
         await this.supabase.from('answers').insert({
@@ -272,5 +274,12 @@ export class SurveyService {
         const days = this.daysLeft(endDate);
         if (days === null) return false;
         return days >= 0 && days <= 5;
+    }
+
+    canVote(survey: Survey) {
+        if (!survey.endDate) return true;
+        const end = new Date(survey.endDate + 'T00:00:00').getTime();
+        const now = new Date().setHours(0, 0, 0, 0);
+        return end >= now;
     }
 }
